@@ -1,185 +1,191 @@
-# SkillUp Learning Dashboard
+# SkillUp – AI-Powered Learning Platform
 
-A plain HTML, CSS, and JavaScript learning website using Supabase Auth,
-PostgreSQL, and server-side Gemini calls.
+**Learn smarter. Practice better. Grow continuously.**
 
-## Run locally
+SkillUp is an AI-powered learning platform designed to make learning more interactive, accessible, and personalized. It combines structured learning resources, quizzes, and AI assistance to help students understand concepts, evaluate their knowledge, and improve their learning experience.
 
-From this folder:
+🔗 **Live Demo:** [View SkillUp](YOUR_VERCEL_DEPLOYMENT_URL)  
+💻 **GitHub Repository:** https://github.com/Saloniii30/SkillUp
 
-```powershell
-python -m http.server 4173
+---
+
+## 🚀 Key Features
+
+### 1. User Authentication
+- User registration and login.
+- Secure authentication using Supabase.
+- User-specific learning experience.
+
+### 2. Structured Learning Resources
+- Organized learning content across different topics.
+- Course and lesson-based learning.
+- Track lesson completion and learning progress.
+
+### 3. AI-Powered Chatbot
+- Ask questions and get AI-generated responses.
+- Get help understanding difficult concepts.
+- Interactive learning assistance powered by Google Gemini.
+
+### 4. AI Tutor
+- AI-powered tutoring assistance.
+- Uses learning context and available progress information.
+- Helps learners get more relevant guidance while studying.
+
+### 5. AI Quiz Generation
+- Generate quizzes dynamically using AI.
+- Questions are generated based on learning topics.
+- Supports interactive knowledge assessment.
+
+### 6. Quiz Evaluation and Results
+- Submit quiz answers and receive evaluated results.
+- Backend-based quiz grading.
+- Store quiz results for learning progress and assessment.
+
+### 7. Learning Progress Tracking
+- Track completed lessons.
+- Maintain learning-related progress information.
+- Store quiz-topic mastery data to support personalized learning improvements.
+
+---
+
+## 🛠️ Tech Stack
+
+| Technology | Purpose |
+|---|---|
+| HTML5 | Structure |
+| CSS3 | Styling and responsive UI |
+| JavaScript | Frontend functionality |
+| Supabase | Authentication, database and backend services |
+| Supabase Edge Functions | Server-side API logic |
+| Google Gemini API | AI chatbot, tutoring and quiz generation |
+| Vercel | Frontend deployment |
+| Git & GitHub | Version control |
+
+---
+
+## 🏗️ Architecture
+
+SkillUp follows a serverless architecture:
+
+- **Frontend:** Static website built using HTML, CSS and JavaScript, hosted on Vercel.
+- **Backend:** Supabase Edge Functions handle authentication, AI requests, quiz generation and submission.
+- **Database:** Supabase stores user-related learning data, lesson progress, quizzes and results.
+- **AI Integration:** Google Gemini powers the AI-based learning features through secure server-side API calls.
+
+API keys are stored as Supabase secrets rather than exposed in frontend code.
+
+---
+
+## ⚙️ Currently Working Features
+
+The following features are implemented and deployed:
+
+- [x] User registration and login
+- [x] Structured learning content
+- [x] Lesson progress tracking
+- [x] AI chatbot integration
+- [x] AI tutor integration
+- [x] Dynamic AI quiz generation
+- [x] Quiz submission and evaluation
+- [x] Supabase database integration
+- [x] Supabase Edge Function deployment
+- [x] Vercel frontend deployment
+- [x] Gemini API integration
+
+---
+
+## 🔮 Future Vision & Planned Improvements
+
+SkillUp aims to evolve into a more personalized and intelligent learning ecosystem.
+
+### 1. Adaptive Learning System
+- Recommend lessons based on individual performance.
+- Identify weak topics through quiz results.
+- Adjust learning paths according to student progress.
+
+### 2. Personalized Learning Recommendations
+- Suggest what to study next.
+- Recommend revision topics based on performance.
+- Provide targeted practice for areas that need improvement.
+
+### 3. Advanced Learning Analytics
+- Visual dashboards for learning progress.
+- Topic-wise performance analysis.
+- Quiz history and improvement trends.
+
+### 4. Enhanced AI Tutor
+- More context-aware responses.
+- Step-by-step explanations.
+- Personalized revision and practice suggestions.
+
+### 5. Gamification
+- Learning streaks.
+- Achievement badges.
+- Points and milestone-based rewards.
+
+### 6. Expanded Learning Resources
+- More courses and technical subjects.
+- Additional practice questions.
+- More interactive learning material.
+
+---
+
+## 💡 Why SkillUp?
+
+Traditional learning platforms often focus on delivering content, while SkillUp aims to combine learning, practice, assessment, and AI assistance in one place.
+
+The long-term goal is to move beyond static course delivery towards a system that understands learner progress and helps students decide **what to learn, how to practice, and where to improve.**
+
+---
+
+## 👩‍💻 Getting Started
+
+To run SkillUp locally:
+
+### 1. Clone the repository
+
+```bash
+git clone https://github.com/Saloniii30/SkillUp.git
 ```
 
-Open http://localhost:4173 and leave the terminal running. Use an HTTP server,
-not a direct file:// URL, for authentication and AI features.
+### 2. Navigate to the project
 
-## Enable authentication and AI
-
-The public Supabase URL and publishable key are already in `backend.js`.
-Do not add private keys there.
-
-### 1. Apply both database migrations
-
-In Supabase SQL Editor, run these in order, once each:
-
-1. `supabase/migrations/202608290001_skillup_schema.sql`
-2. `supabase/migrations/202609040001_generated_quizzes.sql`
-
-If the first migration has already been applied, run only the second.
-Do not re-run the original migration after the second: it grants legacy write
-permissions that the second migration intentionally removes.
-
-Alternatively, if using CLI-managed migrations:
-
-```powershell
-npm install --save-dev supabase
-npx supabase login
-npx supabase link --project-ref woayfvoqjttdagmpbxrp
-npx supabase db push
+```bash
+cd SkillUp
 ```
 
-Do not mix manual SQL application and CLI migration tracking without first
-reconciling which migrations are already applied.
+### 3. Install dependencies
 
-### 2. Set private secrets
-
-In Supabase → Edge Functions → Secrets, set:
-
-- `GEMINI_API_KEY`: your private Google Gemini API key.
-
-Your Gemini API account must have model access and available quota. Never paste
-private keys into frontend code, this README, Git, or chat.
-
-The hosted Supabase runtime supplies `SUPABASE_URL` and
-`SUPABASE_SERVICE_ROLE_KEY` to the server functions. The service-role key is
-never sent to the browser.
-
-### 3. Deploy the Edge Functions
-
-From this project folder after CLI login/link:
-
-```powershell
-npx supabase functions deploy ai-tutor
-npx supabase functions deploy ask-ai
-npx supabase functions deploy generate-quiz
-npx supabase functions deploy submit-quiz
-```
-
-The checked-in configuration sets `verify_jwt = false` because every handler
-validates the Bearer user token through Supabase Auth before accessing data.
-This supports publishable keys and asymmetric user JWTs; it does not make the
-functions anonymous. Keep the authentication helper in every handler.
-
-### 4. Configure Supabase Auth
-
-Enable the Email provider. Add your website address to Authentication → URL
-Configuration, including http://localhost:4173 and http://127.0.0.1:4173 for
-local testing. If email confirmation is enabled, confirm the account before
-logging in.
-
-### 5. Test with a real account
-
-1. Sign up, confirm the email if required, and log in.
-2. Open a course and select **Topic quiz**, or open **Quizzes → Generate quiz**.
-3. Answer and submit. Verify that the result says **Saved to your account**.
-4. Get some answers wrong, then choose **Generate weak-topic practice**.
-5. Refresh and log in again: saved results should remain.
-6. Use a second account: it must not see the first learner's records.
-7. Open a lesson and ask the chatbot to explain it.
-8. If an operation fails, read the visible error and check the relevant
-   function's logs in Supabase.
-
-## Quiz behavior
-
-- Course and topic quizzes generate five new questions.
-- Normal course quizzes sample across the course. Weak-topic practice generates
-  ten questions, with seven focused on weak topics when there is verified
-  evidence.
-- A topic is weak below 70% accuracy; evidence is separated by user, course,
-  and topic.
-- Difficulty is selected between quizzes: under 50% or no evidence starts at
-  level 1, 50–79% uses level 2, and 80% or above uses level 3.
-- Topic quizzes remain entirely on their requested module.
-- Lessons are loaded from a shared server-owned course catalog, not arbitrary
-  lesson text supplied by the browser.
-- Generation rejects malformed questions and exact repeats from the last
-  three quizzes. AI can still produce factual errors or semantically similar
-  questions; review content before using this for high-stakes assessment.
-- Answer keys stay in a server-only table. The browser sends only its choices.
-  PostgreSQL grades and saves the attempt, topic evidence, and activity in
-  one transaction.
-- Retrying a submitted quiz returns the original result without awarding a
-  second attempt.
-- Explanations are returned only after the whole quiz is submitted.
-- Authenticated generation is limited to 10 requests per hour per account;
-  tutor requests are limited to 60. Failed generation attempts can consume a
-  request. Configure provider spending limits separately.
-- Guest practice uses the existing question bank and stays on that device.
-  Signed-in fallback practice is explicitly labelled and does not affect
-  cloud scores or AI targeting.
-- Legacy client-graded attempts remain in the database but are not treated as
-  verified results in the new signed-in quiz history. New verified topic
-  evidence starts with the first server-graded attempt.
-
-## Chatbot behavior
-
-Signed-in messages go to the deployed AI tutor with recent conversation
-context, the selected lesson, and server-loaded learning records. Conversation
-context is kept only for the current page session and cleared on account
-change. Errors show a Retry button rather than pretending a canned response is
-an AI answer. Guests receive clearly labelled built-in guidance.
-
-The tutor can explain and guide; it does not execute code, assess project
-submissions, or modify progress.
-
-## Readable code and local checks
-
-```powershell
+```bash
 npm install
-npm run format
-npm run format:check
-npm test
+```
+
+### 4. Configure environment variables
+
+Configure the required Supabase and Gemini credentials using the appropriate local environment setup. Never commit API keys or secret credentials to GitHub.
+
+### 5. Build the project
+
+```bash
 npm run build
 ```
 
-Formatting uses Prettier with two-space indentation. HTML template literals are
-marked with `/* HTML */` so their markup is formatted too.
-`tools/format-templates.mjs` can mark newly added HTML templates.
+### 6. Run locally
 
-Tests use a local PostgreSQL-compatible WASM runtime and a simulated DOM.
-They do not call your live database or OpenAI and do not use private keys.
+```bash
+npm run dev
+```
 
-The static build is written to `dist/`. Publish only that folder for the
-frontend; Supabase functions are deployed separately. Changing the shared
-course catalog requires rebuilding the frontend and redeploying AI functions.
+---
 
-## Main files
+## 🤝 Contributions
 
-- `index.html`: dashboard layout.
-- `styles.css`, `courses.css`: readable responsive styles.
-- `app.js`: navigation, lessons, account UI, and chatbot UI.
-- `quizzes.js`: quiz generation, questions, submission, and review UI.
-- `backend.js`: Supabase client and authenticated function calls.
-- `supabase/functions/_shared/course-catalog.js`: shared course material.
-- `supabase/functions/generate-quiz/index.ts`: new question generation.
-- `supabase/functions/submit-quiz/index.ts`: authenticated grading endpoint.
-- `supabase/functions/ai-tutor/index.ts`: signed-in AI tutor used by the frontend.
-- `supabase/functions/ask-ai/index.ts`: signed-in legacy Gemini endpoint.
-- `supabase/migrations/`: database schema and secure grading.
-- `tests/`: quiz rules, database authorization, and UI regression tests.
+Suggestions, feedback, and contributions are welcome! The project will continue evolving with improvements to its AI capabilities, learning experience, and overall platform functionality.
 
-## Remaining limitations
+---
 
-Live signup, model access, AI quality, and deployment still require a real
-configured account and a live smoke test. Local tests are not proof of live
-deployment. Some existing non-quiz dashboard features remain prototype
-features. Lesson and assignment writes still use an optimistic local cache;
-there is no background offline retry queue. Do not treat this app as a
-production-certified assessment or payments platform.
+## 🌱 Project Vision
 
-## Implementation references
+**SkillUp is not just about completing courses. It is about building a learning experience that helps every student understand better, practice consistently, and grow independently.**
 
-- [OpenAI Structured Outputs](https://developers.openai.com/api/docs/guides/structured-outputs)
-- [Supabase function authentication](https://supabase.com/docs/guides/functions/auth)
-- [Supabase CLI setup](https://supabase.com/docs/guides/local-development/cli/getting-started)
+*Learn. Practice. Improve. Repeat.*
