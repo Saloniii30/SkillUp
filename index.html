@@ -1,0 +1,573 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#070d20" />
+    <title>SkillUp — Learn. Practice. Master.</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+    <link rel="stylesheet" href="courses.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar">
+        <a class="brand" href="#" aria-label="SkillUp home">
+          <span class="brand-mark"> S </span>
+          <span>
+            <b> SkillUp </b>
+            <small> Learn. Practice. Master. </small>
+          </span>
+        </a>
+        <nav class="nav" aria-label="Primary navigation">
+          <a class="active" href="#dashboard">
+            <span> ⌂ </span>
+            Dashboard
+          </a>
+          <a href="#explore">
+            <span> ⌕ </span>
+            Explore
+          </a>
+          <a href="#paths">
+            <span> ♙ </span>
+            Learning Paths
+          </a>
+          <a href="#learning">
+            <span> ▣ </span>
+            My Learning
+          </a>
+          <a href="#quizzes">
+            <span> ☑ </span>
+            Quizzes
+          </a>
+          <a href="#mentor">
+            <span> ✿ </span>
+            AI Mentor
+          </a>
+          <a href="#progress">
+            <span> ↗ </span>
+            Progress
+          </a>
+          <a href="#achievements">
+            <span> ♕ </span>
+            Achievements
+          </a>
+          <a href="#leaderboard">
+            <span> ♜ </span>
+            Leaderboard
+          </a>
+          <a href="#settings">
+            <span> ⚙ </span>
+            Settings
+          </a>
+        </nav>
+        <div class="companion-card sidebar-promo">
+          <div class="bot">🤖</div>
+          <div class="spark s1">✦</div>
+          <div class="spark s2">✦</div>
+          <h3>Your AI Learning Companion</h3>
+          <p>
+            Personalized. Adaptive.
+            <br />
+            Intelligent.
+          </p>
+          <button class="gradient-btn full ask-ai">
+            Ask SkillUp AI
+            <span> ✦ </span>
+          </button>
+        </div>
+      </aside>
+      <main class="main">
+        <header class="topbar">
+          <button class="menu-button" aria-label="Open menu">☰</button>
+          <label class="search">
+            <span> ⌕ </span>
+            <input type="search" placeholder="Search for skills, courses, topics..." />
+          </label>
+          <div class="top-actions">
+            <div class="streak">
+              <span> 🔥 </span>
+              <b>
+                7
+                <small> Day Streak </small>
+              </b>
+            </div>
+            <button class="icon-btn" aria-label="Notifications">
+              ♧
+              <i> </i>
+            </button>
+            <button class="login-button" id="openAuth">Log in</button>
+            <button class="profile hidden" id="profileButton">
+              <span class="avatar" id="avatar"> A </span>
+              <span>
+                <b id="profileName"> Arjun </b>
+                <small> Keep learning! </small>
+              </span>
+              <span> ⌄ </span>
+            </button>
+            <div class="profile-menu hidden" id="profileMenu">
+              <p id="profileEmail"></p>
+              <button id="logoutButton">Log out</button>
+            </div>
+          </div>
+        </header>
+        <div class="dashboard-grid">
+          <section class="content">
+            <section class="hero" id="dashboard">
+              <div class="hero-copy">
+                <span class="eyebrow"> YOUR FUTURE STARTS HERE </span>
+                <h1>
+                  Learn smarter with
+                  <br />
+                  <em> AI-powered </em>
+                  learning
+                </h1>
+                <p>
+                  Personalized learning paths, adaptive quizzes
+                  <br />
+                  and smart recommendations just for you.
+                </p>
+                <div class="hero-buttons">
+                  <button class="gradient-btn explore-btn">
+                    Explore Courses
+                    <span> → </span>
+                  </button>
+                  <button class="outline-btn path-btn">
+                    Find My Learning Path
+                    <span> ✥ </span>
+                  </button>
+                </div>
+              </div>
+              <div class="hero-art" aria-hidden="true">
+                <div class="orb"></div>
+                <div class="chart">
+                  ⌁
+                  <span> ↗ </span>
+                </div>
+                <div class="student">🧑🏻‍💻</div>
+                <div class="mini-bot">🤖</div>
+                <div class="check-card">
+                  ✓
+                  <small>
+                    ━━
+                    <br />
+                    ━━
+                  </small>
+                </div>
+              </div>
+            </section>
+            <div class="split top-split">
+              <section class="panel continue-panel">
+                <div class="panel-head">
+                  <h2>Continue Learning</h2>
+                  <button>View all</button>
+                </div>
+                <div class="continue-card">
+                  <div class="course-icon python">Py</div>
+                  <div class="continue-info">
+                    <h3>Python Fundamentals</h3>
+                    <div class="progress">
+                      <i style="width: 68%"> </i>
+                    </div>
+                    <small> 68% Complete </small>
+                  </div>
+                  <button class="continue-btn">Continue →</button>
+                </div>
+              </section>
+              <section class="panel rec-panel">
+                <div class="panel-head">
+                  <h2>AI Recommendation For You</h2>
+                  <button>View all</button>
+                </div>
+                <div class="recommendations">
+                  <article>
+                    <div class="course-icon code">‹/›</div>
+                    <h3>Web Development</h3>
+                    <small> Beginner </small>
+                    <p>92% match</p>
+                    <div class="progress aqua">
+                      <i style="width: 92%"> </i>
+                    </div>
+                  </article>
+                  <article>
+                    <div class="course-icon sql">▰</div>
+                    <h3>SQL Fundamentals</h3>
+                    <small> Beginner </small>
+                    <p>88% match</p>
+                    <div class="progress aqua">
+                      <i style="width: 88%"> </i>
+                    </div>
+                  </article>
+                  <article>
+                    <div class="course-icon ml">♟</div>
+                    <h3>Machine Learning</h3>
+                    <small> Beginner </small>
+                    <p>85% match</p>
+                    <div class="progress aqua">
+                      <i style="width: 85%"> </i>
+                    </div>
+                  </article>
+                </div>
+              </section>
+            </div>
+            <div class="split bottom-split">
+              <div class="left-stack">
+                <section class="panel skills-panel">
+                  <div class="panel-head">
+                    <h2>Explore Skills</h2>
+                    <button>View all</button>
+                  </div>
+                  <div class="skills">
+                    <article class="blue">
+                      <b> ⌘ </b>
+                      <h3>Development</h3>
+                      <small> 12 Courses </small>
+                    </article>
+                    <article class="cyan">
+                      <b> ♟ </b>
+                      <h3>AI & Data</h3>
+                      <small> 8 Courses </small>
+                    </article>
+                    <article class="orange">
+                      <b> ⌁ </b>
+                      <h3>Design</h3>
+                      <small> 6 Courses </small>
+                    </article>
+                    <article class="purple">
+                      <b> ▣ </b>
+                      <h3>Career Skills</h3>
+                      <small> 9 Courses </small>
+                    </article>
+                  </div>
+                </section>
+                <section class="panel courses-panel">
+                  <div class="panel-head">
+                    <h2>Popular Courses</h2>
+                    <button>View all</button>
+                  </div>
+                  <div class="courses">
+                    <article>
+                      <div class="course-icon python">Py</div>
+                      <b> Python Basics </b>
+                      <small> Beginner </small>
+                      <p>
+                        ⭐ 4.8
+                        <span> (1.2k) </span>
+                      </p>
+                    </article>
+                    <article>
+                      <div class="course-icon code">‹/›</div>
+                      <b> Web Development </b>
+                      <small> Beginner </small>
+                      <p>
+                        ⭐ 4.7
+                        <span> (982) </span>
+                      </p>
+                    </article>
+                    <article>
+                      <div class="course-icon sql">▰</div>
+                      <b> SQL Basics </b>
+                      <small> Beginner </small>
+                      <p>
+                        ⭐ 4.6
+                        <span> (754) </span>
+                      </p>
+                    </article>
+                    <article>
+                      <div class="course-icon ml">♟</div>
+                      <b> AI & ML Basics </b>
+                      <small> Beginner </small>
+                      <p>
+                        ⭐ 4.9
+                        <span> (1.1k) </span>
+                      </p>
+                    </article>
+                  </div>
+                </section>
+              </div>
+              <section class="panel path-panel">
+                <div class="panel-head">
+                  <h2>Your Learning Path</h2>
+                  <button>View full path</button>
+                </div>
+                <div class="steps">
+                  <div class="done">
+                    <i> 1 </i>
+                    <span>
+                      <b> Python Basics </b>
+                      <small> Completed </small>
+                    </span>
+                    <em> ✓ </em>
+                  </div>
+                  <div class="current">
+                    <i> 2 </i>
+                    <span>
+                      <b> Python OOP </b>
+                      <small> In Progress </small>
+                    </span>
+                    <em> 60% </em>
+                  </div>
+                  <div>
+                    <i> 3 </i>
+                    <span>
+                      <b> SQL Fundamentals </b>
+                      <small> Upcoming </small>
+                    </span>
+                    <em> ♙ </em>
+                  </div>
+                  <div>
+                    <i> 4 </i>
+                    <span>
+                      <b> APIs with FastAPI </b>
+                      <small> Upcoming </small>
+                    </span>
+                    <em> ♙ </em>
+                  </div>
+                  <div>
+                    <i> 5 </i>
+                    <span>
+                      <b> Backend Project </b>
+                      <small> Upcoming </small>
+                    </span>
+                    <em> ♙ </em>
+                  </div>
+                </div>
+              </section>
+            </div>
+          </section>
+          <aside class="rightbar">
+            <section class="panel ai-panel">
+              <div class="panel-head">
+                <h2>
+                  <em> Ask </em>
+                  SkillUp AI
+                </h2>
+                <span> ✦ </span>
+              </div>
+              <div class="chat-message">
+                <span> 🧑🏻 </span>
+                <p>
+                  Hi there! 👋
+                  <br />
+                  I'm here to help you learn better.
+                  <br />
+                  What would you like to know?
+                </p>
+              </div>
+              <div class="prompts">
+                <button>
+                  Explain OOP in Python
+                  <span> → </span>
+                </button>
+                <button>
+                  How to improve my SQL skills?
+                  <span> → </span>
+                </button>
+                <button>
+                  Why did I get this answer wrong?
+                  <span> → </span>
+                </button>
+              </div>
+              <form class="chat-form">
+                <input placeholder="Type your question..." />
+                <button>➤</button>
+              </form>
+            </section>
+            <section class="panel stats-panel">
+              <h2>Progress Overview</h2>
+              <div class="stats">
+                <div class="donut">
+                  <b> 75% </b>
+                  <small> Overall Progress </small>
+                </div>
+                <dl>
+                  <div>
+                    <dt>Courses Enrolled</dt>
+                    <dd>4</dd>
+                  </div>
+                  <div>
+                    <dt>Courses Completed</dt>
+                    <dd>1</dd>
+                  </div>
+                  <div>
+                    <dt>Quizzes Taken</dt>
+                    <dd>24</dd>
+                  </div>
+                  <div>
+                    <dt>Avg. Score</dt>
+                    <dd>78%</dd>
+                  </div>
+                </dl>
+              </div>
+              <hr />
+              <div class="panel-head">
+                <h2>Weekly Activity</h2>
+                <button>View details</button>
+              </div>
+              <div class="chart-bars">
+                <div style="--h: 34%">
+                  <i> </i>
+                  <small> Mon </small>
+                </div>
+                <div style="--h: 43%">
+                  <i> </i>
+                  <small> Tue </small>
+                </div>
+                <div style="--h: 65%">
+                  <i> </i>
+                  <small> Wed </small>
+                </div>
+                <div class="today" style="--h: 95%">
+                  <i> </i>
+                  <small> Thu </small>
+                </div>
+                <div style="--h: 54%">
+                  <i> </i>
+                  <small> Fri </small>
+                </div>
+                <div style="--h: 35%">
+                  <i> </i>
+                  <small> Sat </small>
+                </div>
+                <div style="--h: 68%">
+                  <i> </i>
+                  <small> Sun </small>
+                </div>
+              </div>
+            </section>
+          </aside>
+        </div>
+      </main>
+    </div>
+    <button class="chat-fab" id="chatFab" aria-label="Open SkillUp AI">
+      <span> 🤖 </span>
+      <i> </i>
+    </button>
+    <section class="floating-chat hidden" id="floatingChat" aria-label="SkillUp AI chat">
+      <header>
+        <span class="chat-avatar"> 🤖 </span>
+        <span>
+          <b> SkillUp AI </b>
+          <small> Online · Ready to help </small>
+        </span>
+        <button id="closeChat" aria-label="Close chat">×</button>
+      </header>
+      <div class="floating-messages" id="floatingMessages">
+        <div class="assistant-message">
+          Hi! 👋 Ask me anything about your courses, quizzes, or learning path.
+        </div>
+      </div>
+      <div class="quick-chips">
+        <button>Explain Python OOP</button>
+        <button>Plan my week</button>
+      </div>
+      <form id="floatingChatForm">
+        <input
+          id="floatingChatInput"
+          placeholder="Ask SkillUp AI..."
+          autocomplete="off"
+        />
+        <button aria-label="Send">➤</button>
+      </form>
+    </section>
+    <div class="feature-overlay hidden" id="featureOverlay">
+      <div class="feature-backdrop" data-feature-close></div>
+      <section
+        class="feature-drawer"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="featureTitle"
+      >
+        <header>
+          <div>
+            <span class="feature-kicker"> SKILLUP </span>
+            <h1 id="featureTitle">Explore</h1>
+            <p id="featureSubtitle"></p>
+          </div>
+          <button data-feature-close aria-label="Close feature">×</button>
+        </header>
+        <div class="feature-content" id="featureContent"></div>
+      </section>
+    </div>
+    <div class="toast" id="toast" role="status"></div>
+    <div
+      class="modal hidden"
+      id="authModal"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="authTitle"
+    >
+      <div class="modal-backdrop" data-close></div>
+      <div class="auth-card">
+        <button class="close-modal" data-close aria-label="Close">×</button>
+        <div class="auth-logo">
+          <span class="brand-mark"> S </span>
+        </div>
+        <h2 id="authTitle">Welcome back</h2>
+        <p id="authSubtitle">Continue your learning journey</p>
+        <div class="auth-tabs">
+          <button class="active" data-tab="login">Log in</button>
+          <button data-tab="signup">Sign up</button>
+        </div>
+        <form id="authForm">
+          <label class="name-field hidden">
+            Full name
+            <input id="authName" autocomplete="name" placeholder="Arjun Sharma" />
+          </label>
+          <label>
+            Email address
+            <input
+              id="authEmail"
+              type="email"
+              autocomplete="email"
+              placeholder="you@example.com"
+              required
+            />
+          </label>
+          <label>
+            Password
+            <span class="password-wrap">
+              <input
+                id="authPassword"
+                type="password"
+                autocomplete="current-password"
+                placeholder="At least 6 characters"
+                minlength="6"
+                required
+              />
+              <button type="button" id="togglePassword">Show</button>
+            </span>
+          </label>
+          <div class="form-row">
+            <label class="remember">
+              <input type="checkbox" id="remember" checked />
+              Remember me
+            </label>
+            <button type="button" class="link-button">Forgot password?</button>
+          </div>
+          <button class="gradient-btn full submit-auth" type="submit">Log in</button>
+          <div class="auth-divider">
+            <span> or continue with </span>
+          </div>
+          <button type="button" class="social-button" id="demoLogin">
+            ✦ Try demo account
+          </button>
+          <p class="auth-switch">
+            New to SkillUp?
+            <button type="button" data-switch>Sign up free</button>
+          </p>
+        </form>
+      </div>
+    </div>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="backend.js"></script>
+    <script src="supabase/functions/_shared/course-catalog.js"></script>
+    <script src="quizzes.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>

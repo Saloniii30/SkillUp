@@ -1,0 +1,444 @@
+.course-catalog {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 18px;
+}
+.catalog-card {
+  border: 1px solid #26375f;
+  border-radius: 17px;
+  background: #0d1730;
+  overflow: hidden;
+}
+.catalog-cover {
+  height: 135px;
+  padding: 22px;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  background:
+    radial-gradient(circle at 80% 20%, #3c8fff77, transparent 35%),
+    linear-gradient(130deg, #272267, #121d43);
+}
+.catalog-cover > span {
+  font-size: 55px;
+  filter: drop-shadow(0 8px 12px #0006);
+}
+.catalog-cover small {
+  font-size: 9px;
+  letter-spacing: 1px;
+  color: #d0d5ee;
+}
+.python-cover {
+  background:
+    radial-gradient(circle at 80% 20%, #e6b72f55, transparent 35%),
+    linear-gradient(130deg, #17365f, #111b3a);
+}
+.sql-cover {
+  background:
+    radial-gradient(circle at 80% 20%, #20d5bd55, transparent 35%),
+    linear-gradient(130deg, #124b57, #101c3a);
+}
+.ml-cover {
+  background:
+    radial-gradient(circle at 80% 20%, #ef3f9c55, transparent 35%),
+    linear-gradient(130deg, #59204f, #151936);
+}
+.catalog-body {
+  padding: 18px;
+}
+.catalog-body h3 {
+  font-size: 17px;
+  margin: 0 0 7px;
+}
+.catalog-body p {
+  color: #9da8c1;
+  line-height: 1.6;
+  min-height: 44px;
+}
+.catalog-meta {
+  display: flex;
+  justify-content: space-between;
+  color: #ad96f8;
+  font-size: 10px;
+  margin: 15px 0;
+}
+.catalog-body button {
+  width: 100%;
+  height: 39px;
+  border: 1px solid #6347cf;
+  border-radius: 10px;
+  background: #251e58;
+  color: #fff;
+  cursor: pointer;
+}
+.course-progress-summary {
+  padding: 20px;
+  border: 1px solid #32416c;
+  border-radius: 16px;
+  background: linear-gradient(120deg, #151d48, #101a35);
+  display: grid;
+  grid-template-columns: 120px 1fr;
+  gap: 14px 25px;
+  align-items: center;
+}
+.course-progress-summary > div:first-child span,
+.course-progress-summary > div:first-child b {
+  display: block;
+}
+.course-progress-summary > div:first-child span {
+  font-size: 9px;
+  letter-spacing: 1px;
+  color: #ae86ff;
+}
+.course-progress-summary > div:first-child b {
+  font-size: 30px;
+  margin-top: 4px;
+}
+.course-progress-summary .progress {
+  margin: 0;
+}
+.course-progress-summary dl {
+  grid-column: 1/-1;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  margin: 0;
+  border-top: 1px solid #29375d;
+}
+.course-progress-summary dl div {
+  padding: 14px 12px 0;
+  text-align: center;
+}
+.course-progress-summary dt {
+  color: #909bb5;
+  font-size: 9px;
+}
+.course-progress-summary dd {
+  margin: 5px 0 0;
+  font-weight: 800;
+}
+.course-modules {
+  display: grid;
+  gap: 15px;
+  margin-top: 19px;
+}
+.module-card {
+  border: 1px solid #27385f;
+  border-radius: 16px;
+  background: #0c1630;
+  overflow: hidden;
+}
+.module-card > header {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  padding: 17px;
+  border-bottom: 1px solid #233255;
+}
+.module-card > header > span {
+  width: 37px;
+  height: 37px;
+  border-radius: 10px;
+  display: grid;
+  place-items: center;
+  background: #342474;
+  color: #c7aeff;
+  font-weight: 800;
+}
+.module-card > header > div {
+  flex: 1;
+}
+.module-card header small {
+  color: #8c77da;
+  font-size: 8px;
+}
+.module-card header h2 {
+  font-size: 15px;
+  margin: 3px 0 0;
+}
+.module-card > header button {
+  border: 1px solid #4e3c9a;
+  background: #211c4e;
+  color: #b99fff;
+  border-radius: 9px;
+  padding: 8px 11px;
+  cursor: pointer;
+}
+.module-lessons {
+  padding: 5px 15px;
+}
+.module-lessons > button {
+  display: flex;
+  align-items: center;
+  text-align: left;
+  width: 100%;
+  gap: 12px;
+  padding: 12px 4px;
+  border: 0;
+  border-bottom: 1px solid #202e4e;
+  background: transparent;
+  color: #fff;
+  cursor: pointer;
+}
+.module-lessons > button > span {
+  width: 29px;
+  height: 29px;
+  flex: 0 0 29px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: #192649;
+  color: #8e7cff;
+}
+.module-lessons > button > div {
+  flex: 1;
+}
+.module-lessons b,
+.module-lessons small {
+  display: block;
+}
+.module-lessons small {
+  color: #909bb4;
+  font-size: 9px;
+  margin-top: 3px;
+}
+.module-lessons em {
+  font-style: normal;
+  color: #9d86f0;
+  font-size: 9px;
+}
+.module-assignment {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 18px;
+  background: #111c38;
+}
+.module-assignment > span {
+  font-size: 22px;
+}
+.module-assignment > div {
+  flex: 1;
+}
+.module-assignment b,
+.module-assignment small {
+  display: block;
+}
+.module-assignment small {
+  color: #95a0ba;
+  font-size: 9px;
+  margin-top: 3px;
+}
+.module-assignment button {
+  border: 1px solid #5843af;
+  border-radius: 9px;
+  background: #271e59;
+  color: #fff;
+  padding: 8px 11px;
+  cursor: pointer;
+}
+.module-assignment.completed {
+  background: #0c282d;
+}
+.module-assignment.completed button {
+  border-color: #298c79;
+  background: #153d3c;
+  color: #5ce3be;
+}
+.lesson-page {
+  max-width: 800px;
+  margin: auto;
+}
+.lesson-back,
+.assignment-back {
+  border: 0;
+  background: none;
+  color: #ab91ff;
+  cursor: pointer;
+  margin-bottom: 18px;
+}
+.lesson-page section {
+  padding: 21px;
+  margin-bottom: 14px;
+  border: 1px solid #27385e;
+  border-radius: 14px;
+  background: #0e1832;
+}
+.lesson-page section > span,
+.assignment-page > span {
+  color: #b891ff;
+  font-size: 9px;
+  letter-spacing: 1.2px;
+}
+.lesson-page section > p {
+  line-height: 1.7;
+  color: #b3bdd2;
+}
+.lesson-page pre {
+  white-space: pre-wrap;
+  background: #070d1b;
+  border: 1px solid #223151;
+  border-radius: 11px;
+  padding: 17px;
+  color: #68e4cb;
+  line-height: 1.6;
+  overflow: auto;
+}
+.code-note {
+  font-size: 10px;
+}
+.lesson-page textarea,
+.submission-label input,
+.submission-label textarea {
+  width: 100%;
+  margin-top: 10px;
+  border: 1px solid #304167;
+  border-radius: 10px;
+  background: #09132a;
+  color: #fff;
+  padding: 12px;
+  min-height: 90px;
+}
+.ai-lesson-help {
+  border: 1px solid #6045bd;
+  border-radius: 9px;
+  background: #251b55;
+  color: #fff;
+  padding: 9px 13px;
+  cursor: pointer;
+}
+.mark-lesson {
+  display: block;
+  width: 100%;
+  height: 48px;
+}
+.assignment-page {
+  max-width: 720px;
+  margin: auto;
+  padding: 26px;
+  border: 1px solid #2b3b65;
+  border-radius: 17px;
+  background: #0e1832;
+}
+.assignment-page h2 {
+  font-size: 25px;
+}
+.assignment-page > p {
+  color: #aab4ca;
+  line-height: 1.7;
+}
+.requirements {
+  padding: 16px;
+  border-radius: 12px;
+  background: #131f3d;
+  margin: 20px 0;
+}
+.requirements h3 {
+  margin-top: 0;
+}
+.requirements label {
+  display: block;
+  color: #aeb9ce;
+  padding: 6px;
+}
+.submission-label {
+  display: block;
+  color: #c6cde0;
+  font-weight: 700;
+  margin-top: 16px;
+}
+.submission-label input {
+  min-height: 45px;
+}
+.submission-or {
+  text-align: center;
+  color: #69748f;
+  margin: 12px;
+}
+.finish-assignment {
+  width: 100%;
+  height: 47px;
+  margin-top: 18px;
+}
+@media (max-width: 850px) {
+  .course-catalog {
+    grid-template-columns: 1fr;
+  }
+  .course-progress-summary dl {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+@media (max-width: 560px) {
+  .module-card > header {
+    align-items: flex-start;
+  }
+  .module-card > header button {
+    font-size: 9px;
+  }
+  .module-lessons em {
+    display: none;
+  }
+  .course-progress-summary {
+    grid-template-columns: 1fr;
+  }
+  .course-progress-summary dl {
+    grid-column: auto;
+  }
+  .catalog-cover {
+    height: 110px;
+  }
+}
+/* Quiz states use the same dark surfaces as the learning dashboard. */
+.quiz-status {
+  padding: 2rem;
+}
+
+.quiz-status p,
+.adaptive-question p {
+  line-height: 1.6;
+  color: #b8c3e1;
+}
+
+.quiz-options button.selected {
+  border-color: #a78bfa;
+  background: #302465;
+  box-shadow: 0 0 0 2px #a78bfa;
+}
+
+.quiz-options button span,
+.adaptive-question h3,
+.quiz-review {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.quiz-review {
+  margin: 1rem 0;
+  padding: 1rem;
+  border: 1px solid #293258;
+  border-radius: 0.75rem;
+  line-height: 1.6;
+}
+
+.quiz-review summary {
+  cursor: pointer;
+  font-weight: 600;
+}
+
+#quizError {
+  color: #ffabb5;
+}
+
+.assistant-message {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+button:disabled {
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+.result-actions {
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}

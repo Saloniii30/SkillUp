@@ -1,0 +1,24 @@
+project_id = "woayfvoqjttdagmpbxrp"
+
+[functions.ai-tutor]
+verify_jwt = false
+
+[functions.generate-quiz]
+verify_jwt = false
+
+[functions.submit-quiz]
+verify_jwt = false
+
+# Each function verifies the user's Bearer token through Supabase Auth itself.
+# This supports publishable keys and asymmetric JWT signing keys.
+
+[functions.ask-ai]
+enabled = true
+verify_jwt = false
+import_map = "./functions/ask-ai/deno.json"
+# Uncomment to specify a custom file path to the entrypoint.
+# Supported file extensions are: .ts, .js, .mjs, .jsx, .tsx
+entrypoint = "./functions/ask-ai/index.ts"
+# Specifies static files to be bundled with the function. Supports glob patterns.
+# For example, if you want to serve static HTML pages in your function:
+# static_files = [ "./functions/ask-ai/*.html" ]
