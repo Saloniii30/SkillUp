@@ -4,7 +4,7 @@
 
 SkillUp is an AI-powered learning platform designed to make learning more interactive, accessible, and personalized. It combines structured learning resources, quizzes, and AI assistance to help students understand concepts, evaluate their knowledge, and improve their learning experience.
 
-🔗 **Live Demo:** [View SkillUp](YOUR_VERCEL_DEPLOYMENT_URL)  
+🔗 **Live Demo:** [View SkillUp](https://skillup-psi-ten.vercel.app/)  
 💻 **GitHub Repository:** https://github.com/Saloniii30/SkillUp
 
 ---
